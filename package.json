@@ -1,0 +1,19 @@
+{
+  "name": "learn-agent",
+  "version": "0.1.0",
+  "description": "渐进式 AI Agent 学习项目 (Bun + TypeScript)",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "cli": "bun run src/cli.ts",
+    "dev": "bun run src/cli.ts",
+    "s1": "bun run src/stages/01-function-call/run.ts",
+    "s2": "bun run src/stages/02-react/run.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}
