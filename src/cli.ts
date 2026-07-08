@@ -1,6 +1,6 @@
 import { LLMClient } from "./core/llm/client.ts";
 import { ToolRegistry } from "./core/tools/registry.ts";
-import { builtinTools } from "./core/tools/builtin/index.ts";
+import { toolCatalog } from "./core/tools/builtin/index.ts";
 import { startRepl } from "./core/cli/repl.ts";
 import { FunctionCallAgent } from "./stages/01-function-call/agent.ts";
 import { ReActAgent } from "./stages/02-react/agent.ts";
@@ -22,9 +22,10 @@ function parseInitialMode(): string {
 }
 
 async function main() {
-  // 多个 stage 共享同一套 client 与工具。
+  // 组合入口作为"全能力"演练场，直接启用整个工具目录；
+  // 单独跑某个 stage 时，则由该 stage 的 run.ts 自行挑选工具。
   const client = new LLMClient();
-  const tools = new ToolRegistry(builtinTools);
+  const tools = new ToolRegistry(toolCatalog);
 
   await startRepl({
     title: "Learn Agent",

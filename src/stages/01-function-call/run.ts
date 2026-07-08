@@ -1,6 +1,12 @@
 import { LLMClient } from "../../core/llm/client.ts";
 import { ToolRegistry } from "../../core/tools/registry.ts";
-import { builtinTools } from "../../core/tools/builtin/index.ts";
+import {
+  calculatorTool,
+  datetimeTool,
+  readFileTool,
+  writeFileTool,
+  editFileTool,
+} from "../../core/tools/builtin/index.ts";
 import { startRepl } from "../../core/cli/repl.ts";
 import { logger } from "../../core/logger.ts";
 import { FunctionCallAgent } from "./agent.ts";
@@ -11,10 +17,20 @@ import { FunctionCallAgent } from "./agent.ts";
  *   bun run src/stages/01-function-call/run.ts             # 交互式，一直输入
  *   bun run src/stages/01-function-call/run.ts "你的问题"   # 一次性问答后退出
  */
+
+/** 本阶段启用的工具：从 core 的工具目录中按需挑选，可自由增减。 */
+const tools = new ToolRegistry([
+  calculatorTool,
+  datetimeTool,
+  readFileTool,
+  writeFileTool,
+  editFileTool,
+]);
+
 async function main() {
   const agent = new FunctionCallAgent({
     client: new LLMClient(),
-    tools: new ToolRegistry(builtinTools),
+    tools,
   });
 
   const question = process.argv.slice(2).join(" ").trim();

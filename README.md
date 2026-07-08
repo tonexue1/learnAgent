@@ -88,8 +88,9 @@ tests/                  # 纯逻辑单元测试
 ### 分层与职责
 
 - **stage 的区别只在 agent loop 策略**：每个 stage 的 `agent.ts` 实现 `core/agent.ts` 的 `Agent` 接口（`send()` / `reset()`），差异在于循环怎么推理、怎么调工具、怎么收敛。
-- **core 提供共享能力**：LLM 客户端、工具、日志，以及通用交互式 REPL（`core/cli/repl.ts`，只依赖 `Agent` 接口）。
-- **集成在各 stage 的 `run.ts`**：由它构造自己的 agent 并交给 core 的 REPL 启动。因此新增一个 stage 只需加 `stages/xx-*/`，通常不改动 core 与其他 stage。
+- **core 提供共享能力**：LLM 客户端、工具目录、日志，以及通用交互式 REPL（`core/cli/repl.ts`，只依赖 `Agent` 接口）。
+- **工具能力由 stage 指定**：`core/tools/builtin` 只是"工具目录（catalog）"，提供 `calculatorTool` / `datetimeTool` / `bashTool` 等；每个 stage 的 `run.ts` 从目录中**按需挑选**要启用的工具（`new ToolRegistry([...])`），可自由增减。
+- **集成在各 stage 的 `run.ts`**：由它构造自己的 agent、挑选工具并交给 core 的 REPL 启动。因此新增一个 stage 只需加 `stages/xx-*/`，通常不改动 core 与其他 stage。
 - **`src/cli.ts` 是可选的组合入口**：把现有 stage 拼进一个多模式 REPL，用 `/mode` 对照切换；它是"接线"，机制都在 core。
 
 > 各 Agent 内部保留会话历史实现连续对话；未来的"上下文管理"阶段会把这块历史管理从 agent 里抽成可替换组件。
