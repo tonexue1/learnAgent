@@ -14,8 +14,8 @@
 | --- | --- | --- |
 | 01 | Function Call（原生工具调用循环） | 已实现 |
 | 02 | ReAct（Thought/Action/Observation） | 已实现 |
-| 03 | Plan & Execute（先规划再执行） | 规划中 |
-| 04 | Replan（执行中动态重规划） | 规划中 |
+| 03 | Plan & Execute（先规划再执行） | 已实现 |
+| 04 | Replan（执行中动态重规划） | 已实现 |
 | 05 | Reflection / Reflexion（自我反思修正） | 规划中 |
 | 06 | Routing / Handoff（路由到子任务/子 Agent） | 规划中 |
 | 07 | Multi-Agent（多角色协作） | 规划中 |
@@ -59,6 +59,8 @@ bun run cli --mode react   # 以 ReAct 模式启动
 ```bash
 bun run s1   # 阶段 01: Function Call
 bun run s2   # 阶段 02: ReAct
+bun run s3   # 阶段 03: Plan-and-Execute
+bun run s4   # 阶段 04: Replan
 ```
 
 5. 运行单元测试（无需 API Key）：
@@ -82,6 +84,8 @@ src/
   stages/
     01-function-call/   # 原生 Function Call 循环 (agent.ts + run.ts 集成)
     02-react/           # Prompt 式 ReAct 循环 (agent.ts + parser.ts + run.ts 集成)
+    03-plan-and-execute/# 先规划再执行 (planner.ts + executor.ts + agent.ts + run.ts)
+    04-replan/          # 动态重规划 (replanner.ts + agent.ts, 复用 03 的 planner/executor)
 tests/                  # 纯逻辑单元测试
 ```
 

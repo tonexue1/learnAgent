@@ -9,6 +9,8 @@
     "dev": "bun run src/cli.ts",
     "s1": "bun run src/stages/01-function-call/run.ts",
     "s2": "bun run src/stages/02-react/run.ts",
+    "s3": "bun run src/stages/03-plan-and-execute/run.ts",
+    "s4": "bun run src/stages/04-replan/run.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"
   },

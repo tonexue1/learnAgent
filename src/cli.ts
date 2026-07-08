@@ -4,6 +4,8 @@ import { toolCatalog } from "./core/tools/builtin/index.ts";
 import { startRepl } from "./core/cli/repl.ts";
 import { FunctionCallAgent } from "./stages/01-function-call/agent.ts";
 import { ReActAgent } from "./stages/02-react/agent.ts";
+import { PlanExecuteAgent } from "./stages/03-plan-and-execute/agent.ts";
+import { ReplanAgent } from "./stages/04-replan/agent.ts";
 
 /**
  * 项目级"组合入口"（composition root）：把多个 stage 的 agent 组装到
@@ -33,6 +35,8 @@ async function main() {
     modes: [
       { name: "fc", label: "Function Call", agent: new FunctionCallAgent({ client, tools }) },
       { name: "react", label: "ReAct", agent: new ReActAgent({ client, tools }) },
+      { name: "plan", label: "Plan-and-Execute", agent: new PlanExecuteAgent({ client, tools }) },
+      { name: "replan", label: "Replan", agent: new ReplanAgent({ client, tools }) },
     ],
   });
 }
