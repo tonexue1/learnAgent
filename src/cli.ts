@@ -7,6 +7,8 @@ import { ReActAgent } from "./stages/02-react/agent.ts";
 import { PlanExecuteAgent } from "./stages/03-plan-and-execute/agent.ts";
 import { ReplanAgent } from "./stages/04-replan/agent.ts";
 import { ReflectionAgent } from "./stages/05-reflection/agent.ts";
+import { MahjongTableAgent } from "./stages/07-multi-agent/agent.ts";
+import { WuxiaDramaAgent } from "./stages/08-wuxia/agent.ts";
 
 /**
  * 项目级"组合入口"（composition root）：把多个 stage 的 agent 组装到
@@ -39,6 +41,8 @@ async function main() {
       { name: "plan", label: "Plan-and-Execute", agent: new PlanExecuteAgent({ client, tools }) },
       { name: "replan", label: "Replan", agent: new ReplanAgent({ client, tools }) },
       { name: "reflection", label: "Reflection", agent: new ReflectionAgent({ client, tools }) },
+      { name: "mahjong", label: "Mahjong 麻将桌", agent: new MahjongTableAgent({ client }) },
+      { name: "wuxia", label: "Wuxia 武侠场景", agent: new WuxiaDramaAgent({ client }) },
     ],
   });
 }

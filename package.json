@@ -12,6 +12,8 @@
     "s3": "bun run src/stages/03-plan-and-execute/run.ts",
     "s4": "bun run src/stages/04-replan/run.ts",
     "s5": "bun run src/stages/05-reflection/run.ts",
+    "s7": "bun run src/stages/07-multi-agent/run.ts",
+    "s8": "bun run src/stages/08-wuxia/run.ts",
     "agent": "bun run src/stages/agent-mode/run.ts",
     "test": "bun test",
     "typecheck": "tsc --noEmit"

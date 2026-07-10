@@ -18,7 +18,8 @@
 | 04 | Replan（执行中动态重规划） | 已实现 |
 | 05 | Reflection / Reflexion（自我反思修正） | 已实现 |
 | 06 | Routing / Handoff（路由到子任务/子 Agent） | 规划中 |
-| 07 | Multi-Agent（多角色协作） | 规划中 |
+| 07 | Multi-Agent（多角色协作 · 麻将桌场景） | 已实现 |
+| 08 | Multi-Agent（武侠场景 · 导演调度，无固定行动规则） | 已实现 |
 | 横切 | 上下文管理 / 会话管理 / 长期记忆 | 规划中 |
 
 ## 快速开始
@@ -62,6 +63,8 @@ bun run s2   # 阶段 02: ReAct
 bun run s3   # 阶段 03: Plan-and-Execute
 bun run s4   # 阶段 04: Replan
 bun run s5   # 阶段 05: Reflection
+bun run s7   # 阶段 07: Multi-Agent 麻将桌 (可加种子, 如 bun run s7 42)
+bun run s8   # 阶段 08: Multi-Agent 武侠场景 (可加开场, 如 bun run s8 "雨夜蒙面人踹开客栈门")
 bun run agent # Agent 模式: build(全权限) / plan(只读), /mode 切换
 ```
 
@@ -89,6 +92,8 @@ src/
     03-plan-and-execute/# 先规划再执行 (planner.ts + executor.ts + agent.ts + run.ts)
     04-replan/          # 动态重规划 (replanner.ts + agent.ts, 复用 03 的 planner/executor)
     05-reflection/      # 自我反思修正 (actor.ts + reflector.ts + agent.ts)
+    07-multi-agent/     # 多 agent 麻将桌: 确定性引擎(环境)+4个性格玩家 (tiles/rules/game/player/agent)
+    08-wuxia/           # 多 agent 武侠场景: 导演调度(软规则)+动态生成人物 (scene/character/director/agent)
     agent-mode/         # Agent 模式: 同一循环+不同"提示词+权限档案" (借鉴 opencode 的 build/plan)
 tests/                  # 纯逻辑单元测试
 ```
